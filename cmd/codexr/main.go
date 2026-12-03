@@ -21,7 +21,7 @@ import (
 
 const clientName = "codexr"
 
-var version = "0.1.0-windows"
+var version = "0.2.0-windows"
 
 func main() {
 	if err := run(os.Args[1:]); err != nil {

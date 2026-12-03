@@ -1,5 +1,14 @@
 # Changelog
 
+## Windows 0.2.0 — 2026-12-03
+
+- New `claude-switcher.exe`: isolated Claude Code sign-ins via one
+  `CLAUDE_CONFIG_DIR` per account, per-directory pins, interactive picker when
+  started without arguments, `add`/`login`/`use`/`run`/`list`.
+- Shared `internal/launch` for handing the terminal to the real CLI; the
+  launcher now ignores Ctrl+C so the child owns it.
+- Installer and release zip carry both executables.
+
 ## Windows 0.1.0 — 2026-09-13
 
 - Native Windows CLI launches and npm executable discovery.

@@ -2,7 +2,7 @@ package state
 
 import "golang.org/x/sys/windows"
 
-func secureDirectory(path string) error {
+func SecureDirectory(path string) error {
 	user, err := windows.GetCurrentProcessToken().GetTokenUser()
 	if err != nil {
 		return err

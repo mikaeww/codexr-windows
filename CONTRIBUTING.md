@@ -21,7 +21,7 @@ go vet ./...
 go test ./...
 ```
 
-On Windows, build `dist/codexr.exe` and run `scripts/test-windows.ps1 -BinaryPath dist/codexr.exe` against a separately installed Codex CLI.
+On Windows, build `dist/codexr.exe` and `dist/claude-switcher.exe` and run `scripts/test-windows.ps1 -BinaryPath dist/codexr.exe -SwitcherPath dist/claude-switcher.exe` against a separately installed Codex CLI.
 
 CI runs exactly these.
 

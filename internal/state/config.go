@@ -21,7 +21,7 @@ func syncIsolatedConfig(primaryCodexHome, isolatedCodexHome string) error {
 	if err := os.MkdirAll(isolatedCodexHome, 0o700); err != nil {
 		return fmt.Errorf("create isolated Codex home: %w", err)
 	}
-	if err := secureDirectory(isolatedCodexHome); err != nil {
+	if err := SecureDirectory(isolatedCodexHome); err != nil {
 		return fmt.Errorf("secure isolated Codex home: %w", err)
 	}
 

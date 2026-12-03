@@ -7,10 +7,10 @@ import (
 	"flag"
 	"fmt"
 	"os"
-	"runtime"
 	"strings"
 	"time"
 
+	"github.com/mikaeww/codexr-windows/internal/launch"
 	"github.com/mikaeww/codexr-windows/internal/mux"
 	"github.com/mikaeww/codexr-windows/internal/state"
 )
@@ -107,7 +107,7 @@ func commandRun(args []string) error {
 	session.multiplexer.Shutdown(shutdownCtx)
 	cancelShutdown()
 
-	return runProcess(session.realCodex, command[1:], environment)
+	return launch.Run(session.realCodex, command[1:], environment)
 }
 
 func decide(ctx context.Context, session *session, project string, fresh bool, forced string) (decision, error) {
@@ -192,26 +192,9 @@ func projectDirectory(override string) (string, error) {
 }
 
 func codexEnvironment(account state.Account, store *state.Store) []string {
-	overrides := map[string]string{
+	return launch.Environment(map[string]string{
 		"CODEX_HOME":                   account.CodexHome,
 		"CODEX_SQLITE_HOME":            account.CodexHome,
 		"CODEX_MUX_PRIMARY_CODEX_HOME": store.PrimaryCodexHome(),
-	}
-	environment := make([]string, 0, len(os.Environ())+len(overrides))
-	for _, entry := range os.Environ() {
-		name, _, found := strings.Cut(entry, "=")
-		if found {
-			if runtime.GOOS == "windows" {
-				name = strings.ToUpper(name)
-			}
-			if _, replaced := overrides[name]; replaced {
-				continue
-			}
-		}
-		environment = append(environment, entry)
-	}
-	for name, value := range overrides {
-		environment = append(environment, name+"="+value)
-	}
-	return environment
+	})
 }

@@ -1,6 +1,9 @@
 # Architecture
 
-Two entry points share one routing core.
+Two entry points share one routing core. A third, `cmd/claude-switcher`, has no
+routing at all: it only keeps Claude Code sign-ins apart (see
+[CLAUDE-SWITCHER.md](CLAUDE-SWITCHER.md)) and shares `internal/launch` and the
+path identity rules of `internal/state` with `codexr`.
 
 ```
                     ┌──────────────────────────────┐

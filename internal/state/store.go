@@ -52,7 +52,7 @@ func Open(root, primaryCodexHome string) (*Store, error) {
 	if err := os.MkdirAll(root, 0o700); err != nil {
 		return nil, fmt.Errorf("create state root: %w", err)
 	}
-	if err := secureDirectory(root); err != nil {
+	if err := SecureDirectory(root); err != nil {
 		return nil, fmt.Errorf("secure state root: %w", err)
 	}
 
@@ -182,7 +182,7 @@ func (s *Store) AddAccount(label string) (Account, error) {
 	if err := os.MkdirAll(codexHome, 0o700); err != nil {
 		return Account{}, fmt.Errorf("create account home: %w", err)
 	}
-	if err := secureDirectory(codexHome); err != nil {
+	if err := SecureDirectory(codexHome); err != nil {
 		return Account{}, fmt.Errorf("secure account home: %w", err)
 	}
 	if err := syncIsolatedConfig(s.primaryCodexHome, codexHome); err != nil {
@@ -253,7 +253,7 @@ func (s *Store) SetThreadOwner(threadID, accountID string) error {
 // starts; a command-line launch has to decide earlier, so it pins on the
 // project directory instead.
 func (s *Store) ProjectOwner(directory string) (string, bool) {
-	key, err := projectKey(directory)
+	key, err := ProjectKey(directory)
 	if err != nil {
 		return "", false
 	}
@@ -267,7 +267,7 @@ func (s *Store) SetProjectOwner(directory, accountID string) error {
 	if accountID == "" {
 		return errors.New("account ID is required")
 	}
-	key, err := projectKey(directory)
+	key, err := ProjectKey(directory)
 	if err != nil {
 		return err
 	}
@@ -281,7 +281,7 @@ func (s *Store) SetProjectOwner(directory, accountID string) error {
 }
 
 func (s *Store) ClearProjectOwner(directory string) error {
-	key, err := projectKey(directory)
+	key, err := ProjectKey(directory)
 	if err != nil {
 		return err
 	}
@@ -304,7 +304,7 @@ func (s *Store) ProjectCounts() map[string]int {
 	return counts
 }
 
-func projectKey(directory string) (string, error) {
+func ProjectKey(directory string) (string, error) {
 	if strings.TrimSpace(directory) == "" {
 		return "", errors.New("project directory is required")
 	}

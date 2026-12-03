@@ -1,27 +1,11 @@
 package main
 
 import (
-	"errors"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"runtime"
 	"testing"
 )
-
-func TestProcessPreservesArgumentsEnvironmentAndExitCode(t *testing.T) {
-	if os.Getenv("CODEXR_PROCESS_TEST") == "1" {
-		if os.Args[len(os.Args)-1] != "spaces & literal arguments" {
-			os.Exit(12)
-		}
-		os.Exit(23)
-	}
-	err := runProcess(os.Args[0], []string{"-test.run=TestProcessPreservesArgumentsEnvironmentAndExitCode", "--", "spaces & literal arguments"}, append(os.Environ(), "CODEXR_PROCESS_TEST=1"))
-	var exit *exec.ExitError
-	if !errors.As(err, &exit) || exit.ExitCode() != 23 {
-		t.Fatalf("child exit = %v, want 23", err)
-	}
-}
 
 func TestWindowsNpmResolution(t *testing.T) {
 	if runtime.GOOS != "windows" {

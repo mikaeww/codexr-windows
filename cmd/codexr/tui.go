@@ -6,6 +6,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/mikaeww/codexr-windows/internal/launch"
 	"github.com/mikaeww/codexr-windows/internal/tui"
 )
 
@@ -62,5 +63,5 @@ func commandTUI(args []string) error {
 	cancelShutdown()
 
 	fmt.Fprintf(os.Stderr, "Easy-G: starting Codex on %s\n", result.Launch.Label)
-	return runProcess(session.realCodex, nil, environment)
+	return launch.Run(session.realCodex, nil, environment)
 }
